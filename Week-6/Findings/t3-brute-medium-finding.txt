@@ -1,0 +1,17 @@
+VULNERABILITY: Brute Force (rate limiting present but insufficient)
+DVWA MODULE: Brute Force
+SECURITY LEVEL: Medium
+TOOL: Hydra, http-get-form module, same 5-word password list
+PAYLOAD: dictionary attack against admin, same 5 candidate passwords
+RESULT: Correct password "password" found for user "admin" in about
+8 seconds total (versus under 1 second at Low), confirming Medium adds
+a short server-side delay (sleep) after each failed login.
+IMPACT: The delay slows automated attacks but does not stop them. There
+is still no account lockout, CAPTCHA, or IP-based throttling, so a larger
+wordlist or distributed attack would still succeed, just more slowly.
+This is a partial mitigation, not a fix.
+FIX: Add real account lockout after a set number of failed attempts
+(e.g. 5), combined with CAPTCHA and IP-based rate limiting, rather than
+relying on a fixed per-request delay alone.
+CVSS v3.1: to be scored in Task 5 (lower than Low, since exploitation
+takes longer, but the underlying weakness is the same).

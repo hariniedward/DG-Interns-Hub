@@ -1,0 +1,29 @@
+VULNERABILITY: Unrestricted File Upload (double-extension bypass attempt)
+DVWA MODULE: File Upload
+SECURITY LEVEL: Medium
+PAYLOAD (blocked): shell.php uploaded directly - rejected with "We can only
+accept JPEG or PNG images."
+PAYLOAD (bypass attempt): same file renamed to shell.php.jpg, uploaded
+successfully to /dvwa/hackable/uploads/shell.php.jpg
+EXECUTION TEST: Visited shell.php.jpg?cmd=id directly - file was served as
+a static file (confirmed via view-source, showing the raw PHP code as
+plain text), NOT executed as PHP.
+RESULT: Partial vulnerability. The upload filter itself is weak (it likely
+only checks the file's reported MIME type/Content-Type header rather than
+real file content, since a renamed PHP file was still accepted), but this
+specific server's Apache configuration does not execute .php.jpg as PHP,
+so remote code execution was not achieved with this payload here.
+IMPACT: The filter still accepts non-image files that merely end in .jpg,
+meaning arbitrary file content can be stored on the server (useful for
+other attacks: XSS via file content served with wrong Content-Type, disk
+space abuse, or combining with a server misconfiguration elsewhere that
+would execute it). On an Apache config using mod_mime's multiple-extension
+handling (AddHandler/AddType without "<FilesMatch final-extension-only>"),
+this exact payload WOULD achieve RCE, so the underlying weakness is a
+false sense of security rather than a fully safe fix.
+FIX: Validate file content (magic bytes/true image library check, e.g.
+PHP's getimagesize() or Imagick), not filename or Content-Type. Store
+uploads outside the web root, and ensure the web server is configured to
+never execute scripts from the uploads directory regardless of filename.
+CVSS v3.1: to be scored in Task 5 (lower than Low level, since RCE was
+not achieved, but still a real weakness).

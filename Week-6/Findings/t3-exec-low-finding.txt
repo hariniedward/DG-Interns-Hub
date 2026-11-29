@@ -1,0 +1,18 @@
+VULNERABILITY: OS Command Injection
+DVWA MODULE: Command Injection
+SECURITY LEVEL: Low
+PAYLOAD: 127.0.0.1 && cat /etc/passwd
+REQUEST: GET /dvwa/vulnerabilities/exec/ with ip parameter containing the payload
+EVIDENCE: t3-exec-low-page.png
+RESULT: Full contents of /etc/passwd returned, listing every system account
+including root and the kali user.
+IMPACT: The ip parameter is passed directly to a shell command with no
+sanitization. && chains a second arbitrary command after the ping. An
+attacker can run any OS command the web server's user can run, leading to
+full system compromise, not just file disclosure (e.g. reverse shells,
+reading other users' files, or pivoting further into the network).
+FIX: Never pass user input to a shell. Use a safe, allow-listed way to
+validate the IP address (e.g. a regex or PHP's filter_var() with
+FILTER_VALIDATE_IP) before use, and if a shell command is unavoidable,
+use escapeshellarg() and avoid shell metacharacters like &&, ;, |, `` ` ``.
+CVSS v3.1: to be scored in Task 5.

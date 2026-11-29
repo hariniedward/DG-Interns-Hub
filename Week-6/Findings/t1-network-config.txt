@@ -1,0 +1,20 @@
+TASK 1 - NETWORK CONFIGURATION AND ISOLATION
+
+Network type: VirtualBox Host-only (192.168.56.0/24)
+
+Targets:
+- DVWA on Kali (kali-lab): 192.168.56.101, Apache httpd 2.4.69, port 80
+- Metasploitable 2: 192.168.56.104, Adapter 1 Host-only, adapters 2-4 disabled
+
+Isolation checks:
+- Metasploitable 2: ping 8.8.8.8 returned "Network is unreachable"
+- Kali: NAT adapter eth0 (10.0.2.15) brought down with: sudo ip link set eth0 down
+- Kali: ping 8.8.8.8 returned "Network is unreachable"
+- Kali: only route left is 192.168.56.0/24 dev eth1, no default route
+- nmap -sV confirmed both targets from Kali
+
+Evidence files (Findings folder):
+t1-msf2-network-hostonly.png, t1-msf2-ip.png, t1-msf2-no-internet.png,
+t1-msf2-nmap-sv.png, t1-dvwa-setup-top.png, t1-dvwa-setup-status.png,
+t1-dvwa-security-low.png, t1-dvwa-nmap-sv.png, t1-kali-network-before.png,
+t1-kali-network-isolated.png

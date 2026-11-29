@@ -1,0 +1,21 @@
+TASK 2 - ZAP TOP 5 ALERTS (DVWA, http://192.168.56.101/dvwa/)
+
+1. SQL Injection | High | FALSE POSITIVE | A03 Injection
+   URLs: /vulnerabilities/xss_d/ (param default), /vulnerabilities/csp/, /vulnerabilities/weak_id/
+   Why: boolean test only compared page output, Evidence empty, these modules are not SQL-backed.
+
+2. Apache HTTP Server Version with Known Vulnerabilities | High | PARTLY TRUE (version disclosure real, High severity unconfirmed) | A06 Vulnerable and Outdated Components
+   URL: /dvwa/css/login.css (GET), Evidence: Apache/2.4.69
+   Why: matched from the Server header only, Debian build may carry backported fixes.
+
+3. Absence of Anti-CSRF Tokens | Medium | TRUE POSITIVE | A01 Broken Access Control
+   URLs: /vulnerabilities/captcha/, /vulnerabilities/exec/, /vulnerabilities/upload/
+   Why: no token field in any form, password change form needs only the session cookie.
+
+4. Application Error Disclosure | Medium | FALSE POSITIVE | A05 Security Misconfiguration
+   URLs: /dvwa/README.ar.md, README.es.md, README.fa.md, README.fr.md, README.id.md
+   Why: matched text is documentation, not a live application error.
+
+5. XSLT Injection | Medium | FALSE POSITIVE | A03 Injection
+   URL: /dvwa/instructions.php?doc=... (param doc), Evidence: Connection Refused
+   Why: doc only selects a documentation page, port 22 is open so refusal does not come from a real fetch.

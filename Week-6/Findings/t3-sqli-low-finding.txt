@@ -1,0 +1,14 @@
+VULNERABILITY: SQL Injection (in-band, OR-based bypass)
+DVWA MODULE: SQL Injection
+SECURITY LEVEL: Low
+PAYLOAD: 1' OR '1'='1
+REQUEST: GET /dvwa/vulnerabilities/sqli/?id=1%27+OR+%271%27%3D%271&Submit=Submit
+EVIDENCE: t3-sqli-low-request.png, t3-sqli-low-response.png
+IMPACT: The id parameter is concatenated directly into a SQL query with no
+sanitization. An attacker can read every row in the users table, including
+password hashes, bypassing the intended single-user lookup.
+FIX: Use parameterized queries (prepared statements) instead of string
+concatenation. Example (PHP/PDO):
+  $stmt = $pdo->prepare("SELECT first_name, last_name FROM users WHERE user_id = ?");
+  $stmt->execute([$id]);
+CVSS v3.1: to be scored in Task 5 with the FIRST calculator.

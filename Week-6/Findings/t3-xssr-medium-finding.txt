@@ -1,0 +1,15 @@
+VULNERABILITY: Reflected Cross-Site Scripting (XSS)
+DVWA MODULE: XSS (Reflected)
+SECURITY LEVEL: Medium
+PAYLOAD (blocked): <script>alert('XSS')</script>
+RESULT: Filter stripped the literal lowercase string "<script>" and "</script>",
+leaving "Hello alert('XSS')" with no popup.
+PAYLOAD (bypass): <ScRiPt>alert('XSS3')</ScRiPt>
+RESULT: Alert popup fired showing "XSS3". The filter is case-sensitive and
+only matches the lowercase tag, so mixed-case tags are not caught.
+IMPACT: An attacker can still execute arbitrary JavaScript in a victim's
+browser by varying tag case, enabling session theft, credential phishing,
+or further attacks (e.g. CSRF, since this page also lacks anti-CSRF tokens).
+FIX: Do not rely on string filtering for tag names. Use proper output
+encoding (e.g. htmlspecialchars() in PHP) on all user-supplied data before
+it is placed into HTML, regardless of case or structure.

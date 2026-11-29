@@ -1,0 +1,20 @@
+VULNERABILITY: Unrestricted File Upload leading to Remote Code Execution (RCE)
+DVWA MODULE: File Upload
+SECURITY LEVEL: Low
+PAYLOAD: A PHP web shell file (shell.php) containing a single line that
+passes a GET parameter named cmd to PHP's system() function, allowing
+arbitrary OS command execution.
+UPLOADED TO: /dvwa/hackable/uploads/shell.php
+EXECUTED VIA: http://192.168.56.101/dvwa/hackable/uploads/shell.php?cmd=id
+RESULT: uid=33(www-data) gid=33(www-data) groups=33(www-data)
+EVIDENCE: t3-upload-low-page.png, t3-upload-low-rce.png
+IMPACT: The upload form accepts any file type with no validation of
+extension, MIME type, or content, and stores it in a web-accessible
+folder. This gives an attacker full remote code execution on the server,
+the most severe class of web vulnerability.
+FIX: Never allow user-controlled file extensions to be executed as code.
+Validate file type by content, store uploads outside the web root or in a
+location where script execution is disabled, rename uploaded files to
+random names, and use an allow-list of safe extensions with strict MIME
+type checks.
+CVSS v3.1: to be scored in Task 5 (expect Critical).

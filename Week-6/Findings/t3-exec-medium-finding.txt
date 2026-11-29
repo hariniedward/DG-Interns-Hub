@@ -1,0 +1,19 @@
+VULNERABILITY: OS Command Injection
+DVWA MODULE: Command Injection
+SECURITY LEVEL: Medium
+PAYLOAD (blocked): 127.0.0.1 && cat /etc/passwd
+RESULT: No output at all, not even the ping result. The blacklist for && and
+; appears to reject the whole input rather than stripping just the operator.
+PAYLOAD (bypass): 127.0.0.1 & cat /etc/passwd
+RESULT: Full /etc/passwd contents returned, followed by the normal ping
+output. A single & was not blacklisted and still chains a second shell
+command on Linux.
+IMPACT: The blacklist approach only blocks specific substrings (&&, ;) and
+misses other valid command separators (single &, |, backticks, $()).
+An attacker can still achieve full command execution with a minor payload
+change.
+FIX: As with Low level, do not filter or blacklist specific characters.
+Validate the input against a strict format (a valid IPv4/IPv6 pattern) and
+reject anything that doesn't match, rather than trying to block shell
+metacharacters one by one.
+CVSS v3.1: to be scored in Task 5.

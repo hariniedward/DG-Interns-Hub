@@ -1,0 +1,8 @@
+Vulnerability: Brute Force (weak authentication), DVWA module Brute Force
+DVWA level: Low
+Payload: Hydra dictionary attack with 5 passwords (123456, password, admin, letmein, password123), logged in payloads.txt
+Evidence: t3-brute-low-hydra.png (Hydra found admin:password in under 2 seconds)
+Impact: an attacker can guess valid logins with no lockout, delay or CAPTCHA, and take over the admin account.
+Recommended fix: add account lockout or rate limiting, add a CAPTCHA, enforce strong passwords and turn on multi-factor authentication.
+CVSS v3.1 vector: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N
+CVSS v3.1 score: 9.1 (Critical)

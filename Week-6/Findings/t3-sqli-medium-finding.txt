@@ -1,0 +1,19 @@
+VULNERABILITY: SQL Injection (in-band)
+DVWA MODULE: SQL Injection
+SECURITY LEVEL: Medium
+PAYLOAD: 1' OR '1'='1 (sent via POST using a crafted request, since the Medium form uses a dropdown)
+REQUEST: POST /dvwa/vulnerabilities/sqli/ with body id=1%27+OR+%271%27%3D%271&Submit=Submit
+EVIDENCE: t3-sqli-medium-post-error.png
+RESULT: Medium applies mysqli_real_escape_string() to the id parameter, which
+escapes the quote as \' instead of removing it. The escaped quote still breaks
+the SQL syntax, causing a fatal mysqli_sql_exception and a stack trace that
+discloses the full server file path
+(/var/www/html/dvwa/vulnerabilities/sqli/source/medium.php).
+IMPACT: The dropdown only restricts the browser form; the server still builds
+the query by string concatenation. An attacker bypassing the dropdown (as
+done here) can still break the query. The error message leaks the internal
+file path, which helps an attacker map the application.
+FIX: Use parameterized queries (prepared statements), the same fix as Low
+level. Escaping characters is not sufficient; the query structure itself
+must not depend on user input. Also disable detailed error messages in
+production (display_errors = Off).
