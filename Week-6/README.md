@@ -36,7 +36,7 @@
 
 ## 1. Overview
 
-In Week 6, I learned the basics of web security and VAPT (vulnerability assessment and penetration testing). I set up DVWA on my Kali VM and a separate Metasploitable 2 VM, both on an isolated Host-only network. I ran an automated OWASP ZAP scan against DVWA, then tested SQL Injection, XSS, Command Injection, File Upload and Brute Force by hand at the Low and Medium security levels, scored three findings with CVSS v3.1, and compared what the scanner found with what I found manually. I also made a cheat sheet and a scanner vs manual writeup, and shared two LinkedIn posts. The PortSwigger and TryHackMe SQL Injection writeups are not done yet and are planned for the day after submission. I used only free tools.
+In Week 6, I learned the basics of web security and VAPT (vulnerability assessment and penetration testing). I set up DVWA on my Kali VM and a separate Metasploitable 2 VM, both on an isolated Host-only network. I ran an automated OWASP ZAP scan against DVWA, then tested SQL Injection, XSS, Command Injection, File Upload and Brute Force by hand at the Low and Medium security levels, scored three findings with CVSS v3.1, and compared what the scanner found with what I found manually. I also made a cheat sheet and a scanner vs manual writeup, and shared two LinkedIn posts. I also completed four PortSwigger labs and the TryHackMe SQL Injection room, with one writeup for each. I used only free tools.
 
 | Part | Result |
 |---|---|
@@ -47,8 +47,8 @@ In Week 6, I learned the basics of web security and VAPT (vulnerability assessme
 | Task 5: CVSS scoring | Completed. 3 findings scored with the full formula working, Theory Q8 answered in the same document |
 | Cheat sheet | Completed. 12 rows of vulnerability, payload, tool and fix |
 | Scanner vs manual writeup | Completed. Compares ZAP's results against my manual findings |
-| PortSwigger and TryHackMe writeups | Not done yet. Planned for the day after submission |
-| VAPT report and presentation | In progress |
+| PortSwigger and TryHackMe writeups | Completed. 4 PortSwigger labs and 1 TryHackMe room, one writeup for each, in the Writeups folder |
+| VAPT report | Completed. 9-page report and 8-slide presentation in the VAPT Report folder |
 | LinkedIn posts | 2 posts |
 
 ## Contents
@@ -71,12 +71,12 @@ Week 6/
 ├── Week6_Internship_Report.pdf        Weekly report
 ├── Week6-Presentation-Harini.pptx     Weekly presentation
 ├── Notes/                             Theory answers, one file for each question
-├── Writeups/                          PortSwigger and TryHackMe writeups (to follow)
+├── Writeups/                          4 PortSwigger lab writeups and 1 TryHackMe room writeup
 ├── Findings/                          All screenshots (prefixed t1-, t2-, t3-)
 │                                      and the finding write-up for every task
 ├── Payloads/                          payloads.txt
-├── VAPT Report/                       8 to 10 page VAPT report and 8-slide
-│                                      presentation (in progress)
+├── VAPT Report/                       Week6_VAPT_Report.pdf and
+│                                      Week6-VAPT-Presentation.pptx (8 slides)
 └── Cheat Sheet/                       Week6_Cheat_Sheet.pdf
 ```
 
@@ -185,7 +185,7 @@ I expected File Upload to be Critical, but it needs a DVWA login (Privileges Req
 
 **Limits of this week's work**
 
-- I did not complete the PortSwigger or TryHackMe writeups. They are planned for the day after submission.
+- The PortSwigger and TryHackMe writeups are training labs, not my own DVWA targets, so I did not score them with CVSS.
 - The File Upload Medium finding is partial: the filter is weak, but RCE was not achieved on this server.
 - ZAP's scope was DVWA only, so it says nothing about Metasploitable 2, which was used for the Task 1 isolation and nmap check.
 

@@ -1,0 +1,8 @@
+Vulnerability: Stored Cross-Site Scripting (XSS), DVWA module XSS (Stored)
+DVWA level: Low
+Payload: a script tag that calls alert('Stored XSS') entered in the Message box of the guestbook (logged in payloads.txt)
+Evidence: t3-xssr-stored-low-response.png (the saved script is returned on lines 93 and 94 of the page response, and the alert runs on every reload)
+Impact: the script is saved on the server and runs in every visitor's browser, so it can steal session cookies or change the page without a crafted link.
+Recommended fix: encode all output with htmlspecialchars, validate input, add a Content-Security-Policy header and set the HttpOnly flag on session cookies.
+CVSS v3.1 vector: CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N
+CVSS v3.1 score: 5.4 (Medium)
